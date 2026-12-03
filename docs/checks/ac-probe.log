@@ -1,0 +1,16 @@
+$ python
+--- stdout ---
+AC2 foreign proof status_code = 403 code = PROOF_FILE_FORBIDDEN
+AC2 rows written after 403 = 0
+AC1 submit status_code = 201 auth_status = pending
+AC1 duplicate status_code = 409 code = APPLICATION_PENDING
+AC3 outbox member_auth.submitted rows = 1
+AC4 auth_status after rejection = rejected
+AC1 resubmit after rejection status_code = 201
+AC4 withdraw status_code = 200 restored = rejected
+AC4 auth_status after withdrawal = rejected
+AC1 fourth submission inside 24h status_code = 429 code = RATE_LIMITED
+RESULT: PASS
+--- stderr ---
+
+[exit_code] 0

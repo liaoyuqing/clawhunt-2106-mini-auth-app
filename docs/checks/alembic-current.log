@@ -1,0 +1,7 @@
+$ python
+--- stdout ---
+0001_mini_auth_applications (head)
+--- stderr ---
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+[exit_code] 0

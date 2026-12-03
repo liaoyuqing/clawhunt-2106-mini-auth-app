@@ -1,0 +1,7 @@
+$ python
+--- stdout ---
+--- stderr ---
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001_mini_auth_applications, Baseline tables of the member authentication flow.
+[exit_code] 0
