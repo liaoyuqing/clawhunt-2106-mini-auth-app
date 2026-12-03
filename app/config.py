@@ -33,7 +33,8 @@ def load_settings(env: Mapping[str, str] | None = None) -> Settings:
             "missing environment variable(s): " + ", ".join(missing)
         )
     database_url = source["DATABASE_URL"].strip()
-    if not database_url.startswith(("postgresql+psycopg://", "postgresql://")):
+    scheme = database_url.split("://", 1)[0]
+    if scheme not in ("postgresql", "postgresql+psycopg"):
         raise ConfigError("DATABASE_URL must be a PostgreSQL connection URL")
     key = source["IDENTITY_SIGNING_KEY"].strip().encode("utf-8")
     if len(key) < 16:
