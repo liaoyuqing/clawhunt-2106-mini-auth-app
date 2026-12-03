@@ -1,0 +1,7 @@
+$ python
+--- stdout ---
+..............                                                           [100%]
+14 passed, 74 deselected in 0.82s
+--- stderr ---
+
+[exit_code] 0

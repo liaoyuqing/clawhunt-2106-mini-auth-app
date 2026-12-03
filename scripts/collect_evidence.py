@@ -19,11 +19,11 @@ ROOT = Path(__file__).resolve().parents[1]
 CHECKS = ROOT / "docs" / "checks"
 
 
-def run(name: str, args: list[str]) -> int:
+def run(name: str, args: list[str], env: dict | None = None) -> int:
     """Run one command, capture output, write a UTF-8 log, return exit code."""
     proc = subprocess.run(
         args, cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8",
-        errors="replace", env=os.environ.copy(),
+        errors="replace", env=os.environ.copy() if env is None else env,
     )
     printable = ["python"] if Path(args[0]).name.lower().startswith("python") else args
     stderr_text = "\n".join(
@@ -67,9 +67,16 @@ def main() -> int:
         ("pytest-full", [python, "-m", "pytest", "-o", "addopts=", "-q"]),
         ("ac-probe", [python, "scripts/ac_probe.py"]),
     ]
+    # The pure unit subset provably runs with no database at all.
+    no_db_env = {k: v for k, v in os.environ.items() if k != "DATABASE_URL"}
+    steps.append(
+        ("pytest-nodb", [python, "-m", "pytest", "-o", "addopts=", "-q",
+                         "-m", "not db"], no_db_env)
+    )
     failed = []
-    for name, args in steps:
-        code = run(name, args)
+    for step in steps:
+        name, args = step[0], step[1]
+        code = run(name, args, step[2] if len(step) > 2 else None)
         if code != 0:
             failed.append(name + "=" + str(code))
     summary = "RESULT: " + ("PASS" if not failed else "FAIL (" + ", ".join(failed) + ")")

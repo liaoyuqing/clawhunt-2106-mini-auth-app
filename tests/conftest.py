@@ -82,8 +82,17 @@ def migrated(engine, database_url: str):
 
 
 @pytest.fixture(autouse=True)
-def clean_tables(engine, migrated):
-    """Every test starts with empty tables."""
+def clean_tables(request):
+    """Every database test starts with empty tables.
+
+    Tests without the db marker never touch the database, so the pure unit
+    subset stays runnable on a machine that has no PostgreSQL at all.
+    """
+    if "db" not in request.keywords:
+        yield
+        return
+    engine = request.getfixturevalue("engine")
+    request.getfixturevalue("migrated")
     with engine.begin() as connection:
         connection.execute(
             text("TRUNCATE TABLE " + ", ".join(TABLES) + " CASCADE")
